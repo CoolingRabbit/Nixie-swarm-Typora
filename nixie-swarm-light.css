@@ -1,0 +1,434 @@
+/* ==========================================================================
+ * Nixie Swarm · Light — Typora Theme
+ * 复刻自 Nixie Swarm（Typecho 博客主题，作者 CoolingRabbit）的亮色对应版
+ * 设计语言：暖纸白底 + 赤陶橙主强调 + 橄榄绿/铁锈辅色（亮色下整体加深）
+ * Version: 1.0.0
+ * ========================================================================== */
+
+:root {
+  /* 配色：暗色主题的亮色镜像，强调色按对比度加深 */
+  --bg-primary: #FAF6F2;
+  --bg-secondary: #F3EDE7;
+  --bg-code: #EFE7DF;
+  --bg-terminal: #F6F1EB;
+  --border: #DDD3C9;
+  --border-light: #E9E1D8;
+  --accent-clay: #B85C3E;
+  --accent-clay-dark: #9C4A2F;
+  --accent-olive: #5E7147;
+  --accent-rust: #A04038;
+  --nixie-core: #8C3B20;
+  --nixie-glow: #D97757;
+  --text-primary: #26221E;
+  --text-body: #403A33;
+  --text-secondary: #6B645C;
+  --text-muted: #8C857C;
+
+  /* 字体：系统栈直出 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+               "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+               "Cascadia Code", Consolas, "Liberation Mono", monospace;
+
+  /* Typora 窗口与侧栏 */
+  --bg-color: #FAF6F2;
+  --text-color: #403A33;
+  --side-bar-bg-color: #F3EDE7;
+  --control-bg-color: #F3EDE7;
+  --control-text-color: #403A33;
+  --control-text-hover-color: #8C3B20;
+  --window-border: 1px solid #DDD3C9;
+  --active-file-bg-color: #EFE7DF;
+  --active-file-text-color: #8C3B20;
+  --active-file-border-color: #B85C3E;
+  --item-hover-bg-color: #EFE7DF;
+  --item-hover-text-color: #8C3B20;
+  --primary-color: #B85C3E;
+  --primary-btn-border-color: #9C4A2F;
+  --search-select-bg-color: #EFE7DF;
+  --search-select-text-color: #403A33;
+  --rawblock-edit-panel-bd: #DDD3C9;
+  --meta-content-color: #6B645C;
+}
+
+/* ============ 全局 ============ */
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(217, 119, 87, 0.35);
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+  border: 2px solid var(--bg-primary);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-clay-dark); }
+
+/* ============ 书写区 ============ */
+
+#write {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 32px 32px 96px;
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--text-body);
+}
+
+#write p { margin: 0 0 1.5em; }
+
+#write p,
+#write li {
+  overflow-wrap: break-word;
+}
+
+/* ============ 标题 ============ */
+
+#write h1,
+#write h2,
+#write h3,
+#write h4,
+#write h5,
+#write h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  line-height: 1.4;
+  position: relative;
+}
+
+#write h1 {
+  font-size: 1.9rem;
+  margin: 1em 0 0.8em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--border);
+}
+
+/* h2 使用暖橙侧边条 */
+#write h2 {
+  font-size: 1.5rem;
+  margin: 1.9em 0 0.9em;
+  padding-left: 14px;
+  border-left: 3px solid var(--accent-clay);
+}
+
+#write h3 { font-size: 1.28rem; margin: 1.7em 0 0.8em; }
+#write h4 { font-size: 1.1rem;  margin: 1.6em 0 0.7em; }
+#write h5 { font-size: 1rem;    margin: 1.5em 0 0.6em; }
+#write h6 { font-size: 0.95rem; margin: 1.4em 0 0.6em; color: var(--text-secondary); }
+
+/* h3 / h4 hover 显示 # 锚点 */
+#write h3:hover::before,
+#write h4:hover::before {
+  content: '#';
+  position: absolute;
+  left: -0.9em;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.85em;
+}
+
+/* ============ 链接 ============ */
+
+#write a {
+  color: var(--accent-clay);
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent-clay), var(--accent-clay));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+  transition: background-size 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              text-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#write a:hover {
+  color: var(--nixie-core);
+  background-size: 100% 1px;
+  text-shadow: 0 0 10px rgba(184, 92, 62, 0.35);
+}
+
+/* ============ 强调 ============ */
+
+#write strong { color: var(--text-primary); font-weight: 700; }
+#write em { font-style: italic; }
+
+mark {
+  background: rgba(217, 119, 87, 0.3);
+  color: var(--text-primary);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* 键帽风格 kbd（亮色版） */
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFE9E2 100%);
+  border: 1px solid #D8CFC6;
+  border-bottom: 3px solid #CFC4B8;
+  border-radius: 6px;
+  padding: 1px 8px 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ============ 引用块 ============ */
+
+#write blockquote {
+  border-left: 4px solid var(--accent-clay);
+  background: rgba(184, 92, 62, 0.07);
+  color: var(--text-secondary);
+  font-style: normal;
+  padding: 14px 22px;
+  margin: 24px 0;
+  border-radius: 0 8px 8px 0;
+}
+
+#write blockquote p:last-child { margin-bottom: 0; }
+
+/* ============ 列表 ============ */
+
+#write ul,
+#write ol {
+  margin: 0 0 1.5em;
+  padding-left: 1.6em;
+}
+
+#write li { margin-bottom: 0.4em; }
+#write li::marker { color: var(--accent-clay); }
+
+#write input[type="checkbox"] { accent-color: var(--accent-clay); }
+
+/* ============ 分隔线 ============ */
+
+#write hr {
+  border: none;
+  width: 64px;
+  margin: 3em auto;
+  border-top: 2px solid var(--border);
+}
+
+/* ============ 图片 ============ */
+
+#write img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 24px auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ============ 表格 ============ */
+
+#write table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #FFFFFF;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+#write th {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--bg-code);
+  color: var(--accent-olive);
+}
+
+#write th,
+#write td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+#write tr:last-child td { border-bottom: none; }
+#write tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.02); }
+
+/* ============ 行内代码 ============ */
+
+code,
+tt {
+  font-family: var(--font-mono);
+  background: var(--bg-code);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.86em;
+  color: var(--accent-clay);
+  overflow-wrap: anywhere;
+}
+
+/* ============ 代码块（终端风格 · 亮色底） ============ */
+
+#write .md-fences {
+  background-color: var(--bg-terminal);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--text-body);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* 代码块内的 code 元素去掉行内代码的底色与描边 */
+#write .md-fences code,
+pre code {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* 语言标签 */
+.md-fences .code-tooltip {
+  color: var(--text-muted);
+}
+.md-fences .code-tooltip input {
+  color: var(--text-muted);
+}
+
+/* YAML Front Matter */
+pre.md-meta-block {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+/* 图表面板（Mermaid / 流程图等） */
+.md-diagram-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* ============ 语法高亮：CodeMirror（编辑器实时高亮） ============ */
+
+.md-fences .cm-comment                  { color: #93704A; }
+.md-fences .cm-quote                    { color: #93704A; }
+.md-fences .cm-keyword                  { color: #C93C37; }
+.md-fences .cm-operator                 { color: #C93C37; }
+.md-fences .cm-number,
+.md-fences .cm-atom                     { color: #0550AE; }
+.md-fences .cm-def,
+.md-fences .cm-variable                 { color: #0550AE; }
+.md-fences .cm-property                 { color: #0550AE; }
+.md-fences .cm-string,
+.md-fences .cm-string-2                 { color: #0A3069; }
+.md-fences .cm-header                   { color: #8250DF; }
+.md-fences .cm-builtin,
+.md-fences .cm-qualifier                { color: #953800; }
+.md-fences .cm-tag,
+.md-fences .cm-attribute                { color: #116329; }
+.md-fences .cm-link                     { color: #0A3069; }
+.md-fences .cm-variable-2,
+.md-fences .cm-variable-3               { color: #26221E; }
+.md-fences .cm-bracket                  { color: #403A33; }
+.md-fences .cm-meta                     { color: #8C857C; }
+.md-fences .cm-error                    { color: var(--accent-rust); }
+.md-fences .cm-negative                 { color: var(--accent-rust); }
+.md-fences .cm-positive                 { color: var(--accent-olive); }
+
+/* ============ 语法高亮：highlight.js（导出 / 复制为 HTML） ============ */
+
+.md-fences .hljs                        { color: var(--text-body); background: transparent; }
+.md-fences .hljs-comment,
+.md-fences .hljs-quote                  { color: #93704A; }
+.md-fences .hljs-keyword,
+.md-fences .hljs-selector-tag,
+.md-fences .hljs-subst                  { color: #C93C37; }
+.md-fences .hljs-number,
+.md-fences .hljs-literal,
+.md-fences .hljs-variable,
+.md-fences .hljs-template-variable      { color: #0550AE; }
+.md-fences .hljs-string,
+.md-fences .hljs-doctag                 { color: #0A3069; }
+.md-fences .hljs-title,
+.md-fences .hljs-section,
+.md-fences .hljs-selector-id            { color: #8250DF; }
+.md-fences .hljs-type,
+.md-fences .hljs-built_in,
+.md-fences .hljs-builtin-name           { color: #953800; }
+.md-fences .hljs-tag,
+.md-fences .hljs-name,
+.md-fences .hljs-attribute              { color: #116329; }
+.md-fences .hljs-regexp,
+.md-fences .hljs-link                   { color: #0A3069; }
+.md-fences .hljs-symbol,
+.md-fences .hljs-bullet                 { color: #0550AE; }
+.md-fences .hljs-meta                   { color: var(--text-muted); }
+.md-fences .hljs-deletion               { background: rgba(160, 64, 56, 0.12); }
+.md-fences .hljs-addition               { background: rgba(94, 113, 71, 0.12); }
+.md-fences .hljs-emphasis               { font-style: italic; }
+.md-fences .hljs-strong                 { font-weight: 700; }
+
+/* ============ 目录块（[TOC]） ============ */
+
+.md-toc {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 16px 24px;
+  margin: 24px 0;
+}
+
+.md-toc a {
+  color: var(--text-body);
+  background-image: none;
+}
+
+.md-toc a:hover {
+  color: var(--accent-clay);
+  text-shadow: none;
+}
+
+/* ============ 搜索命中 ============ */
+
+.md-search-hit {
+  background: rgba(217, 119, 87, 0.3);
+  color: var(--text-primary);
+}
+
+/* ============ 焦点 ============ */
+
+:focus-visible {
+  outline: 2px solid var(--accent-clay);
+  outline-offset: 2px;
+}
