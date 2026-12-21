@@ -2,7 +2,7 @@
  * Nixie Swarm · Light — Typora Theme
  * 复刻自 Nixie Swarm（Typecho 博客主题，作者 CoolingRabbit）的亮色对应版
  * 设计语言：暖纸白底 + 赤陶橙主强调 + 橄榄绿/铁锈辅色（亮色下整体加深）
- * Version: 1.0.0
+ * Version: 1.0.1
  * ========================================================================== */
 
 :root {
@@ -298,8 +298,17 @@ tt {
   font-size: 0.86rem;
   line-height: 1.7;
   color: var(--text-body);
-  white-space: pre;
-  overflow-x: auto;
+  /* 长行自动换行，不产生横向滚动条 */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+/* CodeMirror 行同样允许换行（编辑器内） */
+#write .md-fences .CodeMirror-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* 代码块内的 code 元素去掉行内代码的底色与描边 */

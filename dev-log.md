@@ -51,3 +51,9 @@ Harness：Kimi Code Desktop 1.7.1
 - 预览截图复制自本次验证截图，置于 `assets/screenshots/`
 - 本目录初始化为 git 仓库（分支 main，user：CoolingRabbit），首次提交 `ff21765`，经 git push 上传
 - 文件夹内发现主人放入的「主题样式展示.md」（Warm White 主题测试文档，与本主题无关），已从提交排除并保留在本地
+
+## 2026-12-21 · v1.0.1 代码块去除滚动条
+
+- 问题：v1.0.0 沿用博客网页端「超长代码横向滚动」的行为（`white-space: pre; overflow-x: auto`），导致 Typora 中代码块长行出现横向滚动条，主人反馈不想要
+- 修改：两个主题文件的 `.md-fences` 改为 `white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; overflow-x: hidden`，长行自动换行；同时给 `.md-fences .CodeMirror-line` 加换行规则，覆盖编辑器内 CodeMirror 渲染
+- 已同步至 `%APPDATA%\Typora\themes\` 并推送 GitHub
