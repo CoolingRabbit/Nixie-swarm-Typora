@@ -43,3 +43,11 @@ Harness：Kimi Code Desktop 1.7.1
 ### 安装
 
 两个 CSS 已复制到 `%APPDATA%\Typora\themes\`，重启 Typora 后主题菜单出现 `Nixie Swarm`（暗）与 `Nixie Swarm Light`（亮）。源文件保留在本目录作为版本源。
+
+## 2026-12-21 · 上传至 GitHub
+
+- 应主人要求将主题上传至 https://github.com/CoolingRabbit/Nixie-swarm-Typora（账号 CoolingRabbit，与本主题归属一致，空仓库）
+- 新增 `README.md`（安装说明、特性、双配色表、四张预览截图）与 `LICENSE`（MIT，主人默认偏好）
+- 预览截图复制自本次验证截图，置于 `assets/screenshots/`
+- 本目录初始化为 git 仓库（分支 main，user：CoolingRabbit），首次提交 `ff21765`，经 git push 上传
+- 文件夹内发现主人放入的「主题样式展示.md」（Warm White 主题测试文档，与本主题无关），已从提交排除并保留在本地
