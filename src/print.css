@@ -1,0 +1,173 @@
+/* 共享打印样式（亮色与暗色导出 PDF 统一走白底印刷色板） */
+
+@media print {
+  :root {
+    /* 打印统一使用白底印刷色板，并为列表行高参数指定打印值 */
+    --lh-li: 1.56;
+    color-scheme: light;
+    --paper-bg: #FFFFFF;
+    --panel-bg: #F6F2EE;
+    --line: #D5CCC2;
+    --line-soft: #E8E1D9;
+    --ink-heading: #26221E;
+    --ink-body: #332D27;
+    --ink-secondary: #5E574F;
+    --ink-muted: #7A726A;
+    --accent: #B85C3E;
+    --accent-ink: #A4462B;
+    --olive-ink: #4E613B;
+    --code-inline-bg: #F4EFE9;
+    --code-inline-bd: #E5DDD3;
+    --code-inline-fg: #9C4A2F;
+    --code-block-bg: #F7F4F0;
+    --quote-bg: #FBF6F2;
+    --quote-sub-bg: #F5F7F1;
+    --table-bg: #FFFFFF;
+    --table-head-bg: #F2ECE5;
+    --table-stripe: #FAF7F4;
+    --kbd-bg-top: #FAF8F5;
+    --kbd-bg-bottom: #F4F0EB;
+    --kbd-fg: #26221E;
+    --kbd-bd: #D8CFC5;
+    --kbd-bd-bottom: #C9BEB2;
+    --kbd-inset: none;
+    --kbd-shadow: none;
+    --mark-bg: rgba(217, 119, 87, 0.20);
+    --mark-fg: #4A2416;
+    --search-bg: rgba(217, 119, 87, 0.28);
+    --link-hover: #9C4A2F;
+    --link-glow: transparent;
+    --img-border: #E3DCD4;
+    --img-shadow: none;
+    --syn-comment: #82613C;
+    --syn-keyword: #C93C37;
+    --syn-number: #0550AE;
+    --syn-string: #0A3069;
+    --syn-title: #7B42C7;
+    --syn-builtin: #953800;
+    --syn-tag: #116329;
+    --syn-plain: #403A33;
+  }
+
+  @page { background: #FFFFFF; }
+
+  html { font-size: 10pt; }
+
+  html, body, #write, .ty-document, .typora-export-content {
+    background: #FFFFFF !important;
+  }
+
+  body.typora-export, .typora-export { padding-left: 0; padding-right: 0; }
+
+  #write, .ty-document, .typora-export-content {
+    max-width: none !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    color: var(--ink-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  @W p { margin: 0 0 0.52em; }
+
+  @W h1, @W h2, @W h3, @W h4, @W h5, @W h6 {
+    color: var(--ink-heading);
+    break-after: avoid-page;
+    page-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #write h1::before, #write h2::before, #write h3::before, #write h4::before,
+  .ty-document h1::before, .ty-document h2::before, .ty-document h3::before, .ty-document h4::before {
+    content: none !important;
+  }
+
+  @W h1 { margin: 0 0 0.7em; padding-bottom: 0.32em; font-size: 1.72rem; line-height: 1.28; }
+  @W h1::after { bottom: -1px; width: 48px; height: 2px; background: #B85C3E; box-shadow: none; }
+  @W h2 { margin: 1.15em 0 0.45em; padding-left: 9px; border-left-width: 3px; font-size: 1.34rem; line-height: 1.35; }
+  @W h3 { margin: 0.95em 0 0.35em; font-size: 1.14rem; line-height: 1.4; }
+  @W h4 { margin: 0.85em 0 0.3em; font-size: 1rem; line-height: 1.45; }
+  @W h5 { margin: 0.8em 0 0.25em; font-size: 0.95rem; }
+  @W h6 { margin: 0.75em 0 0.25em; font-size: 0.9rem; }
+
+  @W :is(h1, h2, h3, h4, h5) + :is(h1, h2, h3, h4, h5, h6) {
+    break-before: avoid-page;
+    page-break-before: avoid;
+  }
+
+  @W :is(p, li) { orphans: 3; widows: 3; }
+
+  @W :is(ul, ol) { margin: 0.15em 0 0.62em; padding-left: 1.5em; }
+  @W li { margin: 0.14em 0; line-height: var(--lh-li); }
+  @W li > p { margin: 0.12em 0; }
+  @W li > :is(ul, ol) { margin: 0.14em 0 0; break-before: avoid-page; page-break-before: avoid; }
+
+  @W blockquote {
+    margin: 0.65em 0;
+    padding: 7px 12px;
+    border-left-width: 3px;
+    border-radius: 0 4px 4px 0;
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+  @W blockquote blockquote { margin: 0.45em 0; padding: 5px 10px; border-left-width: 2px; }
+  @W blockquote p { margin: 0 0 0.4em; }
+
+  @W kbd {
+    padding: 0.02em 0.4em 0.06em;
+    border-width: 1px;
+    border-radius: 4px;
+    box-shadow: none;
+    line-height: 1.35;
+  }
+
+  @W :is(code, tt) { padding: 0.04em 0.32em; border-radius: 3px; }
+
+  @W a {
+    background-image: none;
+    padding-bottom: 0;
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(184, 92, 62, 0.45);
+    text-underline-offset: 0.18em;
+    text-shadow: none;
+  }
+
+  .md-fences, pre.hljs, #write pre.md-fences, .ty-document pre.md-fences {
+    margin: 0.7em 0;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    line-height: 1.52;
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+  .CodeMirror-line { break-inside: avoid; page-break-inside: avoid; }
+
+  @W table { margin: 0.7em 0; border-radius: 4px; font-size: 0.9rem; line-height: 1.48; }
+  @W :is(th, td) { padding: 5px 8px; }
+  @W thead { display: table-header-group; }
+  @W tr { break-inside: avoid; page-break-inside: avoid; }
+
+  @W img { break-inside: avoid-page; page-break-inside: avoid; box-shadow: none !important; }
+  figure, .md-diagram-panel, .mathjax-block, .md-toc {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  @W hr { margin: 1.2em auto; }
+
+  .md-toc { margin: 0.7em 0; padding: 8px 14px; border-radius: 0 4px 4px 0; }
+  .md-toc-tooltip, .code-tooltip, .typora-export-show-outline .typora-export-sidebar {
+    display: none !important;
+  }
+
+  code, kbd, input[type="checkbox"], blockquote, th, .md-fences, .md-toc, pre.md-meta-block {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

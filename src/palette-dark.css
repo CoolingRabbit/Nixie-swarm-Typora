@@ -1,0 +1,131 @@
+/* ==========================================================================
+ * Nixie Swarm · Dark — Typora Theme
+ * 配套 Typecho 主题：Nixie Swarm（作者 CoolingRabbit）
+ * 设计语言：GitHub 深灰蓝底 + 赤陶橙主强调 + 橄榄绿/铁锈辅色 + 克制的 Nixie 灯管点缀
+ * Version: 1.2.0
+ * License: MIT
+ * ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* 博客同源品牌色 */
+  --bg-primary: #0D1117;
+  --bg-secondary: #161B22;
+  --bg-code: #1E2530;
+  --bg-terminal: #0B0F14;
+  --border: #30363D;
+  --border-light: #21262D;
+  --accent-clay: #D97757;
+  --accent-clay-dark: #B85C3E;
+  --accent-clay-ink: #D97757;
+  --accent-olive: #788C5D;
+  --accent-olive-ink: #8FA86F;
+  --accent-rust: #B04A3F;
+  --nixie-core: #FFD4B8;
+  --nixie-glow: #FF6B35;
+  --text-primary: #E6EDF3;
+  --text-body: #C6CCD4;
+  --text-secondary: #8B949E;
+  --text-muted: #6E7681;
+
+  /* 字体：系统栈直出；--monospace 供 Typora 内置样式读取 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Code",
+               Consolas, "JetBrains Mono", "Noto Sans Mono CJK SC", monospace;
+
+  /* 结构参数与主题差异件（共享规则统一读取） */
+  --lh-li: 1.68;
+  --h1-glow-shadow: 0 0 8px rgba(255, 107, 53, 0.32);
+  --syn-del-bg: rgba(176, 74, 63, 0.2);
+  --syn-add-bg: rgba(120, 140, 93, 0.2);
+
+  /* 内容语义角色（屏幕与打印分离的开关） */
+  --paper-bg: var(--bg-primary);
+  --panel-bg: #131922;
+  --line: var(--border);
+  --line-soft: var(--border-light);
+  --ink-heading: var(--text-primary);
+  --ink-body: var(--text-body);
+  --ink-secondary: var(--text-secondary);
+  --ink-muted: var(--text-muted);
+  --accent: var(--accent-clay);
+  --accent-ink: var(--accent-clay-ink);
+  --olive-ink: var(--accent-olive-ink);
+  --code-inline-bg: #1B222C;
+  --code-inline-bd: rgba(217, 119, 87, 0.18);
+  --code-inline-fg: var(--accent-ink);
+  --code-block-bg: var(--bg-terminal);
+  --quote-bg: rgba(217, 119, 87, 0.075);
+  --quote-sub-bg: rgba(120, 140, 93, 0.085);
+  --table-bg: #10161E;
+  --table-head-bg: #1B232D;
+  --table-stripe: rgba(255, 255, 255, 0.022);
+  --kbd-bg-top: #272E38;
+  --kbd-bg-bottom: #1E242D;
+  --kbd-fg: var(--ink-heading);
+  --kbd-bd: #39424F;
+  --kbd-bd-bottom: #0A0D12;
+  --kbd-inset: rgba(255, 255, 255, 0.06);
+  --kbd-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --mark-bg: rgba(217, 119, 87, 0.32);
+  --mark-fg: #FFD4B8;
+  --search-bg: rgba(217, 119, 87, 0.38);
+  --link-hover: var(--nixie-core);
+  --link-glow: rgba(255, 107, 53, 0.35);
+  --img-border: #242B34;
+  --img-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+
+  /* 语法高亮角色（CodeMirror 与 highlight.js 共用） */
+  --syn-comment: #C5A47E;
+  --syn-keyword: #FF7B72;
+  --syn-number: #79C0FF;
+  --syn-string: #A5D6FF;
+  --syn-title: #D2A8FF;
+  --syn-builtin: #FFA657;
+  --syn-tag: #7EE787;
+  --syn-plain: var(--text-body);
+
+  /* GitHub Style Alerts 五色局部色板 */
+  --alert-note-bar: var(--accent-clay);
+  --alert-note-ink: #E38466;
+  --alert-note-bg: rgba(217, 119, 87, 0.085);
+  --alert-tip-bar: var(--accent-olive);
+  --alert-tip-ink: #93AA76;
+  --alert-tip-bg: rgba(120, 140, 93, 0.11);
+  --alert-important-bar: #C99355;
+  --alert-important-ink: #D4A574;
+  --alert-important-bg: rgba(212, 165, 116, 0.10);
+  --alert-warning-bar: #D95D39;
+  --alert-warning-ink: #EE815E;
+  --alert-warning-bg: rgba(217, 93, 57, 0.11);
+  --alert-caution-bar: var(--accent-rust);
+  --alert-caution-ink: #E8756B;
+  --alert-caution-bg: rgba(176, 74, 63, 0.13);
+
+  /* Typora 窗口与侧栏变量 */
+  --bg-color: var(--bg-primary);
+  --text-color: var(--text-body);
+  --side-bar-bg-color: var(--bg-terminal);
+  --control-bg-color: var(--bg-secondary);
+  --control-text-color: var(--text-body);
+  --control-text-hover-color: var(--nixie-core);
+  --window-border: 1px solid var(--border);
+  --active-file-bg-color: #19212B;
+  --active-file-text-color: var(--nixie-core);
+  --active-file-border-color: var(--accent-clay);
+  --item-hover-bg-color: rgba(217, 119, 87, 0.10);
+  --item-hover-text-color: var(--nixie-core);
+  --primary-color: var(--accent-clay);
+  --primary-btn-border-color: var(--accent-clay-dark);
+  --primary-btn-text-color: #0D1117;
+  --select-text-bg-color: rgba(217, 119, 87, 0.38);
+  --select-text-font-color: var(--text-primary);
+  --search-select-bg-color: var(--bg-code);
+  --search-select-text-color: var(--text-body);
+  --rawblock-edit-panel-bd: var(--border);
+  --meta-content-color: var(--text-secondary);
+  --md-char-color: var(--text-muted);
+  --monospace: var(--font-mono);
+}
