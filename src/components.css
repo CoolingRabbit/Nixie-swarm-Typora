@@ -1,0 +1,514 @@
+/* 共享屏幕组件样式：本文件由 build.py 原样共享给亮色与暗色，主题差异一律通过 CSS 变量表达 */
+
+html { font-size: 15px; }
+
+html, body {
+  background-color: var(--paper-bg);
+  color: var(--ink-body);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.72;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--search-bg);
+  color: var(--ink-heading);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 2px solid var(--bg-primary);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-clay); }
+
+/* 容器选择器与 @media print 中的 #write, .ty-document 保持相同特异性，避免屏幕规则在打印下反杀容器内边距 */
+#write, .ty-document {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 36px 40px 72px;
+  background-color: transparent;
+  color: var(--ink-body);
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+@W p { margin: 0 0 0.8em; }
+
+@W :is(p, li) {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+@W .md-meta { color: var(--ink-muted); }
+
+/* ============ 标题层级 ============ */
+
+@W :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  color: var(--ink-heading);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+}
+
+@W h1 {
+  margin: 0.15em 0 0.85em;
+  padding-bottom: 0.42em;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+
+/* Nixie 灯管签名线：只保留一小段赤陶橙，不做整行发光 */
+@W h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-clay), var(--nixie-glow));
+  box-shadow: var(--h1-glow-shadow);
+  pointer-events: none;
+}
+
+@W h2 {
+  margin: 1.7em 0 0.6em;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent-clay);
+  font-size: 1.36rem;
+  line-height: 1.36;
+}
+
+@W h3 { margin: 1.35em 0 0.5em; font-size: 1.15rem; line-height: 1.44; }
+@W h4 { margin: 1.2em 0 0.42em; font-size: 1.02rem; line-height: 1.5; }
+@W h5 { margin: 1.1em 0 0.35em; color: var(--ink-body); font-size: 0.95rem; line-height: 1.5; }
+@W h6 { margin: 1em 0 0.35em; color: var(--ink-secondary); font-size: 0.88rem; line-height: 1.5; letter-spacing: 0.03em; }
+
+#write > :is(h1, h2, h3):first-child,
+.ty-document > :is(h1, h2, h3):first-child { margin-top: 0; }
+
+@W :is(h1, h2, h3, h4, h5, h6) code {
+  font-size: 0.88em;
+  letter-spacing: 0;
+}
+
+@media screen and (min-width: 700px) {
+  #write > h3:hover::before,
+  .ty-document > h3:hover::before,
+  #write > h4:hover::before,
+  .ty-document > h4:hover::before {
+    content: "#";
+    position: absolute;
+    left: -0.85em;
+    top: 0.06em;
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    font-weight: 400;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}
+
+/* ============ 链接与强调 ============ */
+
+@W a {
+  color: var(--accent-ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+  overflow-wrap: anywhere;
+  transition: background-size 0.25s ease, color 0.15s ease, text-shadow 0.15s ease;
+}
+
+@W a:hover {
+  color: var(--link-hover);
+  background-size: 100% 1px;
+  text-shadow: 0 0 10px var(--link-glow);
+}
+
+@W :is(strong, b) { color: var(--ink-heading); font-weight: 700; }
+@W :is(del, s) { color: var(--ink-secondary); }
+
+#write mark, .ty-document mark, mark {
+  padding: 0.05em 0.2em;
+  border-radius: 3px;
+  background: var(--mark-bg);
+  color: var(--mark-fg);
+}
+
+@W :is(sup, sub) { font-size: 0.78em; line-height: 0; }
+
+/* ============ 键帽 kbd：inline-block 使内部文字基线与正文精确对齐 ============ */
+
+kbd {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 0 0.1em;
+  padding: 0.02em 0.46em 0.06em;
+  border: 1px solid var(--kbd-bd);
+  border-bottom: 2px solid var(--kbd-bd-bottom);
+  border-radius: 5px;
+  background: linear-gradient(180deg, var(--kbd-bg-top) 0%, var(--kbd-bg-bottom) 100%);
+  box-shadow: var(--kbd-shadow), inset 0 1px 0 var(--kbd-inset);
+  color: var(--kbd-fg);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variant-ligatures: none;
+  line-height: 1.4;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+/* ============ 引用块与嵌套层级 ============ */
+
+@W blockquote {
+  margin: 0.85em 0;
+  padding: 9px 15px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--quote-bg);
+  color: var(--ink-body);
+  font-style: normal;
+}
+
+/* 二级引用换用橄榄绿 2px 细条；三级退为中性细线，避免橙色块层层叠加 */
+@W blockquote blockquote {
+  margin: 0.6em 0;
+  padding: 7px 12px;
+  border-left: 2px solid var(--accent-olive);
+  border-radius: 0 4px 4px 0;
+  background: var(--quote-sub-bg);
+}
+
+@W blockquote blockquote blockquote {
+  margin: 0.5em 0;
+  padding: 4px 10px;
+  border-left: 1px solid var(--line);
+  background: transparent;
+}
+
+@W blockquote p { margin: 0 0 0.55em; }
+@W blockquote p:last-child { margin-bottom: 0; }
+@W blockquote :is(ul, ol) { margin: 0.4em 0; }
+
+/* GitHub Style Alerts（需在 Typora 偏好设置 → Markdown 中启用） */
+@W blockquote.md-alert {
+  --alert-bar: var(--accent);
+  --alert-ink: var(--accent-ink);
+  --alert-bg: var(--quote-bg);
+  margin: 0.85em 0;
+  padding: 9px 15px;
+  border-left: 3px solid var(--alert-bar);
+  border-radius: 0 6px 6px 0;
+  background: var(--alert-bg);
+}
+
+@W blockquote.md-alert.md-alert-note { --alert-bar: var(--alert-note-bar); --alert-ink: var(--alert-note-ink); --alert-bg: var(--alert-note-bg); }
+@W blockquote.md-alert.md-alert-tip { --alert-bar: var(--alert-tip-bar); --alert-ink: var(--alert-tip-ink); --alert-bg: var(--alert-tip-bg); }
+@W blockquote.md-alert.md-alert-important { --alert-bar: var(--alert-important-bar); --alert-ink: var(--alert-important-ink); --alert-bg: var(--alert-important-bg); }
+@W blockquote.md-alert.md-alert-warning { --alert-bar: var(--alert-warning-bar); --alert-ink: var(--alert-warning-ink); --alert-bg: var(--alert-warning-bg); }
+@W blockquote.md-alert.md-alert-caution { --alert-bar: var(--alert-caution-bar); --alert-ink: var(--alert-caution-ink); --alert-bg: var(--alert-caution-bg); }
+
+@W .md-alert-title {
+  margin-bottom: 0.35em;
+  color: var(--alert-ink);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@W .md-alert :is(.md-alert-text-note, .md-alert-text-tip, .md-alert-text-important, .md-alert-text-warning, .md-alert-text-caution) {
+  color: inherit;
+}
+
+/* ============ 列表与任务列表 ============ */
+
+@W :is(ul, ol) { margin: 0.2em 0 0.85em; padding-left: 1.55em; }
+@W li { margin: 0.2em 0; line-height: var(--lh-li); white-space: normal; }
+
+/* Typora .typora-export li 默认 pre-wrap 会把 HTML 缩进换行渲染成空行 */
+.typora-export li { white-space: normal; }
+
+/* 覆盖 Typora base.css 的 li p 上下 0.5rem 外边距，消除嵌套列表的双倍空隙 */
+@W li > p { margin: 0.16em 0; }
+@W li > :first-child { margin-top: 0; }
+@W li > :last-child { margin-bottom: 0; }
+@W li > :is(ul, ol) { margin: 0.2em 0 0.15em; }
+
+@W li::marker {
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+@W ul ul { list-style-type: circle; }
+@W ul ul li::marker { color: var(--olive-ink); }
+@W ul ul ul { list-style-type: square; }
+@W ul ul ul li::marker { color: var(--ink-muted); }
+
+/* 任务列表复选框：纵向偏移由行高 --lh-li 推导，行盒中心 = line-height/2，减去半高 0.475em；
+   保留双选择器并集以兼容导出容器外结构，并确保特异性高于上方 li > :first-child */
+@W .md-task-list-item > input[type="checkbox"],
+.md-task-list-item > input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0;
+  padding: 0;
+  transform: translate(-1.45em, calc(var(--lh-li) * 0.5em - 0.475em));
+  accent-color: var(--accent);
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+/* ============ 行内代码 ============ */
+
+@W :is(code, tt) {
+  padding: 0.06em 0.36em;
+  border: 1px solid var(--code-inline-bd);
+  border-radius: 4px;
+  background: var(--code-inline-bg);
+  color: var(--code-inline-fg);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  font-variant-ligatures: none;
+  line-height: 1.4;
+  vertical-align: baseline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@W a code {
+  color: inherit;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* ============ 代码块（保留 v1.0.1 自动换行、去横向滚动条策略） ============ */
+
+.md-fences, pre.hljs, #write pre.md-fences, .ty-document pre.md-fences {
+  margin: 1em 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--code-block-bg);
+  box-shadow: none;
+  color: var(--ink-body);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.62;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
+.md-fences .CodeMirror {
+  background: transparent;
+  color: var(--ink-body);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+#write .md-fences .CodeMirror-line,
+.ty-document .md-fences .CodeMirror-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.CodeMirror-linenumber { color: var(--accent-olive); opacity: 0.85; }
+
+.md-fences .code-tooltip,
+.md-fences .code-tooltip input { color: var(--ink-muted); }
+.md-fences .code-tooltip input { background: var(--panel-bg); }
+
+/* 特异性高于上方 @W code，确保代码块内不出现行内胶囊 */
+@W pre code, @W .md-fences code,
+pre.md-fences code, pre.hljs code {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  white-space: inherit;
+}
+
+pre.md-meta-block {
+  margin: 0 0 1.2em;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-bg);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.md-diagram-panel {
+  margin: 1em 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #FFFFFF;
+}
+
+/* ============ 分隔线、图片、表格 ============ */
+
+@W hr { width: 64px; margin: 2em auto; border: 0; border-top: 1px solid var(--line); }
+
+@W img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1em auto;
+  border: 1px solid var(--img-border);
+  border-radius: 5px;
+  box-shadow: var(--img-shadow);
+}
+
+@W table {
+  width: 100%;
+  max-width: 100%;
+  margin: 1em 0;
+  border: 1px solid var(--line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 6px;
+  background: var(--table-bg);
+  font-size: 0.9em;
+  line-height: 1.55;
+  overflow: hidden;
+}
+
+@W th {
+  border-bottom: 1px solid var(--line);
+  background: var(--table-head-bg);
+  color: var(--olive-ink);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+@W :is(th, td) {
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@W :is(td + td, th + th) { border-left: 1px solid var(--line-soft); }
+@W tbody tr:last-child td { border-bottom: 0; }
+@W tbody tr:nth-child(even) { background: var(--table-stripe); }
+
+/* ============ 目录、脚注、数学块 ============ */
+
+.md-toc {
+  margin: 1em 0;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent-olive);
+  border-radius: 0 6px 6px 0;
+  background: var(--panel-bg);
+  font-size: 0.9rem;
+}
+
+.md-toc a, .md-toc .md-toc-inner { color: var(--ink-body); background-image: none; }
+.md-toc a:hover, .md-toc .md-toc-inner:hover { color: var(--accent-ink); text-shadow: none; }
+.md-toc-item { line-height: 1.65; }
+
+.md-toc-tooltip { opacity: 0; transition: opacity 0.15s ease; }
+.md-toc:hover .md-toc-tooltip { opacity: 1; }
+
+@W :is(.footnotes, .footnote-line) {
+  color: var(--ink-secondary);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+.md-math-block { margin: 0.8em 0; overflow-x: auto; }
+
+/* ============ 语法高亮：CodeMirror（编辑区 + 源代码模式） ============ */
+
+.md-fences .cm-comment, .cm-s-typora-default .cm-comment, .md-fences .cm-quote, .cm-s-typora-default .cm-quote { color: var(--syn-comment); }
+.md-fences .cm-keyword, .cm-s-typora-default .cm-keyword, .md-fences .cm-operator, .cm-s-typora-default .cm-operator { color: var(--syn-keyword); }
+.md-fences .cm-number, .cm-s-typora-default .cm-number, .md-fences .cm-atom, .cm-s-typora-default .cm-atom { color: var(--syn-number); }
+.md-fences .cm-def, .cm-s-typora-default .cm-def, .md-fences .cm-variable, .cm-s-typora-default .cm-variable, .md-fences .cm-property, .cm-s-typora-default .cm-property { color: var(--syn-number); }
+.md-fences .cm-string, .cm-s-typora-default .cm-string, .md-fences .cm-string-2, .cm-s-typora-default .cm-string-2 { color: var(--syn-string); }
+.md-fences .cm-header, .cm-s-typora-default .cm-header { color: var(--syn-title); }
+.md-fences .cm-builtin, .cm-s-typora-default .cm-builtin, .md-fences .cm-qualifier, .cm-s-typora-default .cm-qualifier { color: var(--syn-builtin); }
+.md-fences .cm-tag, .cm-s-typora-default .cm-tag, .md-fences .cm-attribute, .cm-s-typora-default .cm-attribute { color: var(--syn-tag); }
+.md-fences .cm-link, .cm-s-typora-default .cm-link { color: var(--syn-string); }
+.md-fences .cm-variable-2, .cm-s-typora-default .cm-variable-2, .md-fences .cm-variable-3, .cm-s-typora-default .cm-variable-3 { color: var(--syn-plain); }
+.md-fences .cm-bracket, .cm-s-typora-default .cm-bracket { color: var(--ink-body); }
+.md-fences .cm-meta, .cm-s-typora-default .cm-meta { color: var(--ink-muted); }
+.md-fences .cm-error, .cm-s-typora-default .cm-error, .md-fences .cm-negative, .cm-s-typora-default .cm-negative { color: var(--accent-rust); }
+.md-fences .cm-positive, .cm-s-typora-default .cm-positive { color: var(--olive-ink); }
+
+/* ============ 语法高亮：highlight.js（导出 HTML / PDF） ============ */
+
+.md-fences .hljs, pre.hljs { background: transparent; color: var(--ink-body); }
+pre .hljs-comment, pre .hljs-quote { color: var(--syn-comment); }
+pre .hljs-keyword, pre .hljs-selector-tag, pre .hljs-subst { color: var(--syn-keyword); }
+pre .hljs-number, pre .hljs-literal, pre .hljs-variable, pre .hljs-template-variable { color: var(--syn-number); }
+pre .hljs-string, pre .hljs-doctag { color: var(--syn-string); }
+pre .hljs-title, pre .hljs-section, pre .hljs-selector-id { color: var(--syn-title); }
+pre .hljs-type, pre .hljs-built_in, pre .hljs-builtin-name { color: var(--syn-builtin); }
+pre .hljs-tag, pre .hljs-name, pre .hljs-attribute { color: var(--syn-tag); }
+pre .hljs-regexp, pre .hljs-link { color: var(--syn-string); }
+pre .hljs-symbol, pre .hljs-bullet { color: var(--syn-number); }
+pre .hljs-meta { color: var(--ink-muted); }
+pre .hljs-deletion { background: var(--syn-del-bg); }
+pre .hljs-addition { background: var(--syn-add-bg); }
+pre .hljs-emphasis { font-style: italic; }
+pre .hljs-strong { font-weight: 700; }
+
+/* ============ 搜索、焦点、响应式与减少动效 ============ */
+
+.md-search-hit { border-radius: 2px; background: var(--search-bg); color: var(--ink-heading); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media screen and (max-width: 700px) {
+  #write, .ty-document { padding: 24px 20px 48px; }
+  @W :is(th, td) { padding: 6px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @W a { transition: none; }
+  .md-toc-tooltip { transition: none; }
+}
