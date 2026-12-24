@@ -136,3 +136,31 @@ Harness：Kimi Code Desktop 1.7.1
 - 根因：主题列表清理规则 `:is(#write, .ty-document) li > :first-child { margin-top: 0 }` 特异性为 `(1,1,1)`，高于 `.md-task-list-item > input` 的 `(0,1,1)`；复选框 `<input>` 恰好是 `<li>` 的第一个子元素，上边距被强制归零，`top: 0` 时勾选框贴到了 `<li>` 顶部。
 - 修复：为任务复选框单独设置 `:is(#write, .ty-document) .md-task-list-item > input[type="checkbox"]`（特异性 `(1,1,2)`），显式 `box-sizing: border-box; width: 0.95em; height: 0.95em; margin: 0; padding: 0`，以 `transform: translate(-1.45em, calc(0.84em - 0.475em))` 对齐屏幕行高 1.68 的首行中心；打印态行高 1.56 对应偏移 `calc(0.78em - 0.475em)`。同时将该规则加入打印色彩保留列表。
 - 验证（Chromium + Typora 官方 base.css / base-control.css）：紧凑文本、含 `<kbd>` / `<code>` 行、多行折行首行、`<p>` 包裹松散项、引用内任务、普通列表嵌套任务共 6 种场景，屏幕亮色与暗色 `lineCenterDelta` 均为 `+0.1px`，勾选框右缘与文字间距 `7.5px`，不撑高行盒。
+
+## 2026-12-24 · v1.2.0 代码结构整体重构（零视觉回归）
+
+- 背景：v1.1.0 与 v1.1.1 的功能修补已稳定，但两份 CSS 存在手工双写维护的结构风险。本次只做代码结构与可维护性重构，不改变既有视觉与排版。
+- 重构前静态体检结果：
+  - 两份文件各 826 行；去掉 `:root` 后，屏幕部分 17KB 代码仅 3 行不同（`h1::after` 发光阴影、`.hljs-deletion`/`.hljs-addition` 透明度），`@media print` 部分 178 行 100% 逐字节相同。
+  - 定义了 103 个自定义属性，其中品牌色板层有 14 个变量（`--bg-secondary`、`--bg-code`、`--bg-terminal`、`--border`、`--text-*`、`--accent-clay-*` 等）定义后从未被 `var()` 引用，语义变量直接抄写了重复 hex 字面值。
+  - `:is(#write, .ty-document)` 字面量出现 114 次（约占总字符数 10%）；存在 3 条冗余规则：独立的 checkbox `accent-color` 规则（已被高优先级复选框规则覆盖）、打印态复选框 `transform` 覆写（与行高魔数重复耦合）、打印态重复的 `#write` 首标题 `margin-top: 0`。
+  - 复选框纵向偏移把行高一半写死为魔数（屏幕 `0.84em`、打印 `0.78em`），修改列表行高需手工同步多处。
+  - 打印块 `:root` 变量块缩进为 2 空格与相邻 4 空格不一致，存在行尾空格；打印连续标题分页保护只写了 `#write` 分支，漏了 `.ty-document`。
+- 架构决策与刻意不用的方案：
+  - 不拆成根目录 CSS 用 `@import` 引公共文件：Typora 导出 HTML 勾选内嵌样式时不会把外部相对路径 `@import` 内联进去。改为保留两份自包含根目录 CSS，仓库内提供 `src/` + `build.py` 生成，并在构建时断言两份产物非 `:root` 部分逐字节相等。
+  - 不使用原生 CSS 嵌套与 `@scope`：需兼容较旧 Typora 的 Electron 内核；源码里用 `@W` 简写，构建时展开为 `:is(#write, .ty-document)` 标准平铺 CSS。
+  - 不把 `:is(#write, .ty-document)` 统一改成 `:where(...)` 或全部加 ID 加权：前者会丧失对 Typora `base.css`（如 `.typora-export li`）的压制力；后者会让容器 `.ty-document` 在打印时特异性超过裸写的 `.ty-document` 打印规则（实测导致屏幕 `padding` 在打印下反杀打印 `padding: 0`）。因此容器选择器 `#write, .ty-document` 保持与打印块对称的写法。
+- 分层变量约束（本次重构实测总结出的关键机制）：
+  - 自定义属性在定义它的元素上完成 `var()` 替换；未被 `@media print :root` 直接覆盖的下游变量，若引用了被打印覆盖的上游变量，会在打印媒体重新求值时跟着变（例如 `--active-file-text-color: var(--link-hover)` 会在打印下因 `--link-hover` 变为 `#9C4A2F` 而变色；暗色 `--alert-note-bar: var(--accent)` 也会因 `--accent` 变化而改变 Alert 边条色）。
+  - 因此规定：L1 品牌调色板变量不在 `@media print` 中覆盖；L2 语义变量从 L1 派生并在打印色板中按需覆盖；Typora 宿主 UI 变量与 Alert 五色局部变量只引用 L1 品牌变量或固定色值，不引用 L2 语义变量。
+- 落地改动：
+  - 新增 `src/palette-light.css`、`src/palette-dark.css`、`src/components.css`、`src/print.css` 与零第三方依赖的 `build.py`（支持 `--check` 防手改漂移、`--out-dir` 指定输出目录）。
+  - 14 个原先悬空的品牌变量全部接入 `var()` 引用链；h1 灯管阴影与 hljs 增删底色抽成变量后，亮暗共享规则差异从 3 行降为 0 行。
+  - 复选框 transform 统一为 `translate(-1.45em, calc(var(--lh-li) * 0.5em - 0.475em))`，与 v1.1.1 的屏幕/打印偏移数学等价。
+  - 删除 3 条冗余规则与打印块内重复属性声明，合并同特异性分组选择器，修复 `:root` 打印块缩进与行尾空格，补全 `.ty-document` 下连续标题 `break-before: avoid`。
+- 零回归验证（环境：沙箱 Chromium + Typora 官方 `base.css` / `base-control.css` / `codemirror.css` + 模拟导出 DOM，未运行 Typora 桌面客户端本体）：
+  - 9 个测试场景：暗/亮 × 容器类型（`#write`、`.ty-document`、`#write.typora-export-content`）× 屏幕 1280px / 窄屏 640px / `@media print`，每场景 429 个 DOM 元素节点。
+  - 全量对比约 370 个标准 CSS 计算属性（含 `::before` / `::after` / `::marker` 伪元素）及 `getBoundingClientRect()` 坐标：8 个场景标准属性与坐标差异均为 **0**；第 9 个场景（无 ID 的 `.ty-document` 打印态）仅有预期的 6 项连续相邻标题 `break-before` 从 `auto` 变为 `avoid`（即本次补全的分页修复），坐标差异为 0。
+  - 自定义属性计算值除新增的 4 个变量（`--lh-li`、`--h1-glow-shadow`、`--syn-del-bg`、`--syn-add-bg`）外，其余 103 个原有变量前后完全一致。
+  - 用亮色与暗色分别导出装机 SOP 和主题样式展示稿共 4 份 A4 PDF，页数与 v1.1.1 相同（4 页 / 5 页），150 DPI 渲染逐像素对比差异像素数为 **0**。
+  - 浏览器 CSSOM 解析叶子规则数：重构前 162 条，重构后 159 条，差值 -3 恰好等于人工确认删除的 3 条冗余规则，无格式化误删。
