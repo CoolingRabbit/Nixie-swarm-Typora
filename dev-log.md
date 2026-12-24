@@ -128,3 +128,11 @@ Harness：Kimi Code Desktop 1.7.1
 - 主人确认装机 SOP 最终口径：先修改计算机名为固定资产编号再激活（使微软账户绑定的设备名称准确显示为固定资产编号）；领取自带权益与 Office 绑定统一使用「统一微软账户」；分区表固定使用 `GUID`（GPT），无 Legacy + MBR 老机器；批处理与配置脚本文件名统一修正为 `Bandizip Setting - YYYYMMDD.reg`，扩展快捷方式为 `Edge扩展 - AdGuard`；移除激活用微软账户改为「在 Windows 账户设置中找到并移除」，不写死具体页签路径。SOP 含内部信息，仍不进入本公开仓库。
 - v1.1.0 文本文件（`nixie-swarm.css`、`nixie-swarm-light.css`、`README.md`、`dev-log.md`、`主题样式展示.md`）通过 GitHub MCP `push_files` 提交至 `main` 分支。
 - 已核对官方 `github-mcp-server` 源码：`push_files` 以 `TreeEntry.Content`（默认 UTF-8）写文件，`create_or_update_file` 将字符串转为 `[]byte(content)`，二者均不适合传输二进制 PNG/PDF（会造成非 UTF-8 字节损坏）。因此远端 `assets/screenshots/*.png` 保留 v1.0.1 历史文件不冒充新图，README 预览区已写明该状态；新渲染的 5 张截图与 `preview/主题样式展示-A4预览.pdf` 均包含在本地 `Nixie-swarm-Typora-v1.1.0.zip` 中，可用本地 `git push` 无损补齐并去掉 README 中的同步说明。
+
+## 2026-12-24 · v1.1.1 任务列表复选框水平对齐修复
+
+- 问题：主人发现任务列表复选框与文字不在同一水平线上。
+- 实测定位：在浏览器中测量勾选框中心与首行文字行盒中心，旧版屏幕差值为 `-6px`（勾选框偏高 6px），打印差值为 `-3px`；`input` 计算 `margin-top` 为 `0px`。
+- 根因：主题列表清理规则 `:is(#write, .ty-document) li > :first-child { margin-top: 0 }` 特异性为 `(1,1,1)`，高于 `.md-task-list-item > input` 的 `(0,1,1)`；复选框 `<input>` 恰好是 `<li>` 的第一个子元素，上边距被强制归零，`top: 0` 时勾选框贴到了 `<li>` 顶部。
+- 修复：为任务复选框单独设置 `:is(#write, .ty-document) .md-task-list-item > input[type="checkbox"]`（特异性 `(1,1,2)`），显式 `box-sizing: border-box; width: 0.95em; height: 0.95em; margin: 0; padding: 0`，以 `transform: translate(-1.45em, calc(0.84em - 0.475em))` 对齐屏幕行高 1.68 的首行中心；打印态行高 1.56 对应偏移 `calc(0.78em - 0.475em)`。同时将该规则加入打印色彩保留列表。
+- 验证（Chromium + Typora 官方 base.css / base-control.css）：紧凑文本、含 `<kbd>` / `<code>` 行、多行折行首行、`<p>` 包裹松散项、引用内任务、普通列表嵌套任务共 6 种场景，屏幕亮色与暗色 `lineCenterDelta` 均为 `+0.1px`，勾选框右缘与文字间距 `7.5px`，不撑高行盒。

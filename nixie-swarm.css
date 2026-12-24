@@ -2,7 +2,7 @@
  * Nixie Swarm · Dark — Typora Theme
  * 配套 Typecho 主题：Nixie Swarm（作者 CoolingRabbit）
  * 设计语言：GitHub 深灰蓝底 + 赤陶橙主强调 + 橄榄绿/铁锈辅色 + 克制的 Nixie 灯管点缀
- * Version: 1.1.0
+ * Version: 1.1.1
  * License: MIT
  * ========================================================================== */
 
@@ -393,9 +393,21 @@ kbd {
 
 :is(#write, .ty-document) input[type="checkbox"] { accent-color: var(--accent); }
 
-.md-task-list-item > input {
-  margin-top: 0.42em;
-  margin-left: -1.4em;
+/* 任务列表复选框：特异性须高于上方 li > :first-child 的 margin-top: 0，按首行中心定位 */
+:is(#write, .ty-document) .md-task-list-item > input[type="checkbox"],
+.md-task-list-item > input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0;
+  padding: 0;
+  transform: translate(-1.45em, calc(0.84em - 0.475em));
+  accent-color: var(--accent);
+  vertical-align: baseline;
+  cursor: pointer;
 }
 
 /* ============ 行内代码 ============ */
@@ -735,6 +747,9 @@ pre .hljs-strong { font-weight: 700; }
 
   :is(#write, .ty-document) ul, :is(#write, .ty-document) ol { margin: 0.15em 0 0.62em; padding-left: 1.5em; }
   :is(#write, .ty-document) li { margin: 0.14em 0; line-height: 1.56; }
+  :is(#write, .ty-document) .md-task-list-item > input[type="checkbox"] {
+    transform: translate(-1.45em, calc(0.78em - 0.475em));
+  }
   :is(#write, .ty-document) li > p { margin: 0.12em 0; }
   :is(#write, .ty-document) li > ul, :is(#write, .ty-document) li > ol { margin: 0.14em 0 0; break-before: avoid-page; page-break-before: avoid; }
 
@@ -804,7 +819,7 @@ pre .hljs-strong { font-weight: 700; }
     display: none !important;
   }
 
-  code, kbd, blockquote, th, .md-fences, .md-toc, pre.md-meta-block {
+  code, kbd, input[type="checkbox"], blockquote, th, .md-fences, .md-toc, pre.md-meta-block {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

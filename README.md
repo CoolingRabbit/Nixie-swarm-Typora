@@ -2,7 +2,7 @@
 
 配套 [Nixie Swarm（Typecho 博客主题）](https://github.com/CoolingRabbit/Nixie-Swarm-Theme) 的 Typora 主题，包含暗色 `nixie-swarm.css` 与亮色 `nixie-swarm-light.css` 两个独立主题文件。
 
-设计语言：深灰蓝底 / 暖纸白底 + 赤陶橙主强调 + 橄榄绿、铁锈辅色 + 克制的 Nixie 灯管点缀。v1.1.0 起排版策略向博客 `layout.css`（v2.2）的细线、低圆角、少阴影风格收敛，并把 A4 PDF 导出与屏幕阅读分开调校。
+设计语言：深灰蓝底 / 暖纸白底 + 赤陶橙主强调 + 橄榄绿、铁锈辅色 + 克制的 Nixie 灯管点缀。当前版本 v1.1.1。v1.1.0 起排版策略向博客 `layout.css`（v2.2）的细线、低圆角、少阴影风格收敛，并把 A4 PDF 导出与屏幕阅读分开调校。
 
 ## 预览
 
@@ -16,7 +16,7 @@
 ![light-1](assets/screenshots/light-1.png)
 ![light-2](assets/screenshots/light-2.png)
 
-> **预览图同步说明**：上方图片路径对应的文件当前若仍显示宽松行距，说明它们是 v1.0.1 的历史截图。v1.1.0 的新预览图与 A4 预览 PDF 已生成在本地发布 zip 中；由于本次通过 GitHub MCP 提交文本文件（接口仅按 UTF-8 字符串写入，无法无损传输二进制图片与 PDF），远端二进制截图暂未覆盖，后续用本地 `git push` 更新 `assets/screenshots/` 即可替换。
+> **预览图同步说明**：上方图片路径对应的文件当前若仍显示宽松行距，说明它们是 v1.0.1 的历史截图。v1.1.1 的新预览图与 A4 预览 PDF 已生成在本地发布 zip 中；由于本次通过 GitHub MCP 提交文本文件（接口仅按 UTF-8 字符串写入，无法无损传输二进制图片与 PDF），远端二进制截图暂未覆盖，后续用本地 `git push` 更新 `assets/screenshots/` 即可替换。
 
 ## 安装与升级
 
@@ -36,6 +36,11 @@
 - **嵌套引用**：一级引用用赤陶橙 3px 边条，二级换用橄榄绿 2px 边条与独立浅底，三级退为中性 1px 细线，避免橙色块层层叠加。同时支持 Typora 1.8+ 的 GitHub Style Alert 五种类型。
 - **行内代码**：4px 圆角浅底细边，字色与背景对比度提升（亮色下从旧版 `3.7:1` 提升到约 `5:1`）；修复块级代码内 `<code>` 被行内胶囊样式污染的问题。
 - **列表间距与空白**：`li` 间距收到 `0.2em`（打印 `0.14em`），`li > p` 与嵌套列表不再叠加双倍边距；显式将 `li` 设为 `white-space: normal`，防止 Typora `.typora-export li` 的 `pre-wrap` 把标签间换行渲染成空行。无序列表三级依次为实心圆、空心圆、方块。
+
+## v1.1.1 补丁：任务列表复选框对齐
+
+- 修复 `li > :first-child { margin-top: 0 }`（`:is(#write, .ty-document)` 作用域使特异性达到 `(1,1,1)`）覆盖 `.md-task-list-item > input` 边距、导致复选框顶在列表项顶部的问题。
+- 复选框改为显式 `width/height: 0.95em`、`margin: 0`，并用 `transform` 按首行行高的一半定位：紧凑列表、含 `<p>` 的松散列表、多行折行、引用内和嵌套任务列表的勾选框中心与首行中心差值均降到约 `0.1px`（修复前屏幕上约偏高 `6px`、打印偏高约 `3px`）。打印行高 `1.56` 单独使用对应偏移值。
 
 ## 推荐 PDF 导出设置
 
