@@ -15,6 +15,7 @@
 import argparse
 import re
 import sys
+import textwrap
 from pathlib import Path
 
 SCOPE = ":is(#write, .ty-document)"
@@ -65,7 +66,9 @@ def format_block_body(body):
         lines.pop()
     if len(lines) <= 1:
         return "{ " + (lines[0].strip() if lines else "") + " }"
-    return "{\n" + "\n".join(lines) + "\n}"
+    body_dedented = textwrap.dedent("\n".join(lines)).strip("\n")
+    indented = "\n".join(("  " + ln if ln.strip() else "") for ln in body_dedented.splitlines())
+    return "{\n" + indented + "\n}"
 
 
 def render_css_fragment(text):
@@ -186,7 +189,7 @@ def main():
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
-            print(f"已生成 {target}（{len(content)} 字节，{len(content.splitlines())} 行）")
+            print(f"已生成 {target}（{len(content.encode('utf-8'))} 字节，{len(content.splitlines())} 行）")
 
     sys.exit(1 if failed else 0)
 
