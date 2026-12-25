@@ -1,8 +1,8 @@
 # Nixie Swarm · Typora Theme
 
-配套 [Nixie Swarm（Typecho 博客主题）](https://github.com/CoolingRabbit/Nixie-Swarm-Theme) 的 Typora 主题，包含暗色 `nixie-swarm.css` 与亮色 `nixie-swarm-light.css` 两个独立主题文件。
+配套 [Nixie Swarm（Typecho 博客主题）](https://github.com/CoolingRabbit/Nixie-Swarm-Theme) 的 Typora 主题，包含三款独立主题文件：暗色 `nixie-swarm.css`、亮色 `nixie-swarm-light.css` 与黑白打印专用 `nixie-swarm-print.css`。
 
-设计语言：深灰蓝底 / 暖纸白底 + 赤陶橙主强调 + 橄榄绿、铁锈辅色 + 克制的 Nixie 灯管点缀。当前版本 v1.2.0。v1.1.0 起排版策略向博客 `layout.css`（v2.2）的细线、低圆角、少阴影风格收敛，并把 A4 PDF 导出与屏幕阅读分开调校；v1.2.0 为内部代码结构重构，视觉与排版效果保持不变。
+设计语言：深灰蓝底 / 暖纸白底 + 赤陶橙主强调 + 橄榄绿、铁锈辅色 + 克制的 Nixie 灯管点缀。当前版本 v1.3.0。v1.1.0 起排版策略向博客 `layout.css`（v2.2）的细线、低圆角、少阴影风格收敛，并把 A4 PDF 导出与屏幕阅读分开调校；v1.2.0 完成内部代码结构重构；v1.3.0 新增专为黑白激光打印设计的纯墨主题 `nixie-swarm-print.css`，原有暗色与亮色样式保持不变。
 
 ## 预览
 
@@ -16,33 +16,36 @@
 ![light-1](assets/screenshots/light-1.png)
 ![light-2](assets/screenshots/light-2.png)
 
-> **预览图同步说明**：上方图片路径对应的文件当前若仍显示宽松行距，说明它们是 v1.0.1 的历史截图。最新预览图与 A4 预览 PDF 已生成在本地发布 zip 中；由于本次通过 GitHub MCP 提交文本文件（接口仅按 UTF-8 字符串写入，无法无损传输二进制图片与 PDF），远端二进制截图暂未覆盖，后续用本地 `git push` 更新 `assets/screenshots/` 即可替换。
+> **预览图同步说明**：黑白打印版的横版预览图收录在本地发布 zip 的 `assets/screenshots/mono-1.png`（远端暂不存放未同步的二进制图，避免引用破图）。上方图片路径对应的文件当前若仍显示宽松行距，说明它们是 v1.0.1 的历史截图。最新预览图与 A4 预览 PDF 已生成在本地发布 zip 中；由于本次通过 GitHub MCP 提交文本文件（接口仅按 UTF-8 字符串写入，无法无损传输二进制图片与 PDF），远端二进制截图暂未覆盖，后续用本地 `git push` 更新 `assets/screenshots/` 即可替换。
 
 ## 安装与升级
 
-1. 下载两个 CSS 文件：`nixie-swarm.css`（暗色）与 `nixie-swarm-light.css`（亮色）。
+1. 按需下载 CSS 文件：`nixie-swarm.css`（暗色）、`nixie-swarm-light.css`（亮色）、`nixie-swarm-print.css`（黑白打印，可单独只装这一个）。
 2. 打开 Typora → 偏好设置 → 外观 → 打开主题文件夹。
-3. 将两个 CSS 文件复制进去；覆盖旧版本同名文件前先备份原文件。
-4. 重启 Typora，在「主题」菜单选择 `Nixie Swarm` 或 `Nixie Swarm Light`。
+3. 将需要的 CSS 文件复制进去；覆盖旧版本同名文件前先备份原文件。
+4. 重启 Typora，在「主题」菜单选择 `Nixie Swarm`、`Nixie Swarm Light` 或 `Nixie Swarm Print`（菜单名称来自文件名）。
 
 也可在「偏好设置 → 外观」中勾选系统浅色/深色模式分别使用对应主题。根目录附带的 `主题样式展示.md` 是主题专用测试稿，放到任意位置用 Typora 打开即可逐项检查。
 
 ## 源码目录与二次开发
 
-日常安装只需要根目录的 `nixie-swarm.css` 和 `nixie-swarm-light.css`，它们是完全独立的纯 CSS 文件（不依赖 `@import` 外部文件，导出 HTML 内嵌样式时不会丢样式）。
+日常安装只需要根目录的三款 CSS（按需选用），它们是完全独立的纯 CSS 文件（不依赖 `@import` 外部文件，导出 HTML 内嵌样式时不会丢样式）。
 
-这两个文件由仓库内的 `build.py`（仅依赖 Python 3 标准库）从 `src/` 目录生成：
+这三款文件由仓库内的 `build.py`（仅依赖 Python 3 标准库）从 `src/` 目录生成：
 
 ```text
 src/
-  palette-light.css   亮色品牌色板、语义变量、Typora 宿主 UI 变量
-  palette-dark.css    暗色品牌色板、语义变量、Typora 宿主 UI 变量
-  components.css      亮色与暗色共享的屏幕组件样式
-  print.css           亮色与暗色共享的 @media print 打印规则与印刷色板
-build.py              生成脚本，同时强制校验两份产物的非调色板部分逐字节一致
+  palette-light.css     亮色品牌色板、语义变量、Typora 宿主 UI 变量
+  palette-dark.css      暗色品牌色板、语义变量、Typora 宿主 UI 变量
+  palette-print.css     黑白打印版墨度变量与灰阶色板
+  components.css        亮色与暗色共享的屏幕组件样式（黑白版复用其排版骨架）
+  print.css             亮色与暗色共享的 @media print 打印几何参数
+  components-print.css  黑白版组件材质覆写（线型、黑表头、自绘复选框、代码字重）
+  print-print.css       黑白版专用 @media print 补充（覆盖共享打印块中的彩色值）
+build.py                一次生成三款根目录 CSS；强制校验亮暗非调色板部分逐字节一致，并检查黑白版包含完整骨架
 ```
 
-- 想调整主题并长期维护：编辑 `src/` 下对应文件，运行 `python3 build.py` 生成两份根目录 CSS，再覆盖到 Typora 主题目录并重启。
+- 想调整主题并长期维护：编辑 `src/` 下对应文件，运行 `python3 build.py` 生成三款根目录 CSS，再覆盖到 Typora 主题目录并重启。
 - 只想检查根目录 CSS 是否和 `src/` 同步（例如手改了根目录文件后）：运行 `python3 build.py --check`，不同步时脚本会以非零状态退出。
 - 在 `src/` 的选择器中，`@W` 是 `:is(#write, .ty-document)` 的简写占位符，构建时会自动展开并排版多选择器列表。
 
@@ -70,6 +73,21 @@ build.py              生成脚本，同时强制校验两份产物的非调色�
 - **冗余清理与选择器精简**：删除 3 条被完全覆盖或重复的冗余规则，清理打印块内重复声明；同特异性分组选择器改用 `:is()` 合并；多选择器列表统一每行一条排版。
 - **打印分页补齐**：无 `id="write"` 的 `.ty-document` 渲染容器下，连续相邻标题之间补齐 `break-before: avoid` 分页保护（此前只对 `#write` 生效）。
 
+## 黑白打印版：Nixie Swarm Print（v1.3.0）
+
+适合黑白激光打印机输出，尤其适合含表格、参数代码、勾选清单和多层引用的工程 SOP 或手册。
+
+彩色主题直接黑白打印（或简单去色）的典型问题：赤陶橙与橄榄绿转成灰度后明度接近，引用层级糊在一起；浅色彩底变成灰网纹显脏；表头浅灰底发闷；Typora 导出的任务列表复选框因 `disabled` 属性被浏览器画成浅灰框，纸上很难看清。`nixie-swarm-print.css` 针对这些问题重新做了印刷化设计，不是去色滤镜：
+
+- **墨度而非色相**：正文、标题、行内代码统一纯黑 `#000000`（白底对比度 `21:1`）；代码注释用深灰 `#595959`（对比度约 `7.0:1`，达到 WCAG AAA 文字标准）；脚注覆盖官方 `base.css` 的 `opacity: 0.8`，恢复 100% 不透明度，避免打印发雾。
+- **线型代替颜色区分层级**：引用块全部白底，一级 `3px` 纯黑实线 → 二级 `2px` 黑色虚线 → 三级 `1px` 深灰细线；五种 GitHub Alert 分别用黑实线、双线、粗实线、虚线、粗双线左边框区分，白底黑字。
+- **去灰底、强结构**：表头改为纯黑底白字，去斑马纹改细灰横线；行内代码改白底细黑灰框，代码块改白底黑框；链接改纯黑下划线（目录内链接保持无下划线）；键帽改白底黑框加粗下沿，去掉灰色渐变网点；`mark` 高亮改黑底白字反白。
+- **自绘黑白复选框**：覆写 `appearance: none`，画白底纯黑边框，已勾项内嵌黑色 SVG 对勾并强制打印保留颜色；未勾项也是清晰黑框，打印出来可直接用笔打勾。
+- **黑白代码高亮**：关键字、内置对象、函数标题用纯黑粗体，普通代码纯黑常规体，注释深灰常规体（中文不斜体），靠字重和墨度分层。
+- **屏幕即打样 + 全平台可导出**：屏幕预览同样白底黑字灰阶，所见即打印效果；`color-scheme` 为 `light` 且排版参数与彩色版一致（SOP 同样导出 4 页，正文字号 `10pt`），属于亮色系主题，不受 Windows / Linux 只能导出亮色主题 PDF 的限制，可直接在 PDF 导出面板指定 `Nixie Swarm Print` 导出黑白 PDF。
+
+本地发布 zip 中附有一张对比图 `preview/彩色转黑白-vs-黑白设计版对比.png`，可直观对比两种输出效果。
+
 ## 推荐 PDF 导出设置
 
 官方限制与选项说明见 Typora 官方文档 [Export](https://support.typora.io/Export/)：
@@ -79,7 +97,7 @@ build.py              生成脚本，同时强制校验两份产物的非调色�
    - **纸张大小**：`A4`。
    - **页边距**：四边 `18mm` 起步较紧凑；如果需要开启页眉 / 页脚，上下边距建议 `20mm` 以上，给页眉页脚留出空间。
    - **Page Break Between Top Headings（顶级标题间分页）**：普通流程文档建议关闭；多章节手册希望每个一级标题另起一页时再开启。
-   - **导出主题**：选择 `Nixie Swarm Light`（即使当前编辑界面使用暗色主题，也可在 PDF 导出项里单独指定亮色主题导出）。
+   - **导出主题**：彩色输出选 `Nixie Swarm Light`，黑白打印机输出直接选 `Nixie Swarm Print`（两者均为亮色类主题，不受 Windows / Linux 暗色导出限制）。
 3. 主题刻意**不写死 `@page` 的 `size` 与 `margin`**，纸张大小和页边距仍由你在导出面板里控制，避免与页眉页脚或自定义纸张冲突（官方 `base.css` 同样注释掉了固定 `@page` 边距）。
 4. 如果觉得 10pt 还想再大一点，推荐在 `nixie-swarm-light.user.css` 中只改打印根字号：
 
