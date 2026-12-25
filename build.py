@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""构建 Nixie Swarm Typora 双主题 CSS。
+"""构建 Nixie Swarm Typora 三款主题 CSS。
 
 用法：
-    python3 build.py                 # 从 src/ 生成根目录两份 CSS
+    python3 build.py                 # 从 src/ 生成根目录三款 CSS
     python3 build.py --check         # 只校验根目录 CSS 与 src/ 一致，不写入（用于防手改漂移）
     python3 build.py --out-dir DIR   # 输出到指定目录（便于测试）
 
@@ -147,10 +147,14 @@ def build_one(palette_text, body_text):
     return palette_text.rstrip() + "\n\n" + body_text.strip() + "\n"
 
 
+def read_rendered(src_dir, name):
+    return render_css_fragment((src_dir / name).read_text(encoding="utf-8")).strip()
+
+
 def build_all(src_dir):
-    components = render_css_fragment((src_dir / "components.css").read_text(encoding="utf-8"))
-    print_block = render_css_fragment((src_dir / "print.css").read_text(encoding="utf-8"))
-    shared_body = components.strip() + "\n\n" + print_block.strip() + "\n"
+    components = read_rendered(src_dir, "components.css")
+    print_block = read_rendered(src_dir, "print.css")
+    shared_body = components + "\n\n" + print_block
 
     outputs = {}
     for kind, filename in [("light", "nixie-swarm-light.css"), ("dark", "nixie-swarm.css")]:
@@ -160,14 +164,24 @@ def build_all(src_dir):
             raise RuntimeError(f"{filename} 中残留未展开的 @W 占位符")
         outputs[filename] = css
 
-    # 结构自检：两份产物去掉各自 :root 变量块后必须逐字节一致
+    # 结构自检：亮暗两份产物去掉各自 :root 变量块后必须逐字节一致
     if strip_first_root_block(outputs["nixie-swarm-light.css"]) != strip_first_root_block(outputs["nixie-swarm.css"]):
         raise RuntimeError("亮色与暗色共享规则发生分叉：非 :root 部分不一致，请检查调色板变量映射")
+
+    # 黑白打印版：共享骨架 + 黑白材质覆写 + 共享打印几何 + 黑白打印色板补充
+    mono_components = read_rendered(src_dir, "components-print.css")
+    mono_print = read_rendered(src_dir, "print-print.css")
+    mono_body = "\n\n".join([components, mono_components, print_block, mono_print])
+    mono_palette = (src_dir / "palette-print.css").read_text(encoding="utf-8")
+    mono_css = build_one(mono_palette, mono_body)
+    if "@W" in mono_css or components not in mono_css:
+        raise RuntimeError("黑白打印版生成校验失败：共享骨架缺失或存在未展开的 @W")
+    outputs["nixie-swarm-print.css"] = mono_css
     return outputs
 
 
 def main():
-    parser = argparse.ArgumentParser(description="生成 Nixie Swarm Typora 双主题 CSS")
+    parser = argparse.ArgumentParser(description="生成 Nixie Swarm Typora 三款主题 CSS")
     parser.add_argument("--check", action="store_true", help="只检查已生成文件是否与 src/ 一致，不写入")
     parser.add_argument("--out-dir", type=Path, default=None, help="输出目录，默认仓库根目录")
     args = parser.parse_args()
