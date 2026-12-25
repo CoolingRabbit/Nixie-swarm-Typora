@@ -164,3 +164,20 @@ Harness：Kimi Code Desktop 1.7.1
   - 自定义属性计算值除新增的 4 个变量（`--lh-li`、`--h1-glow-shadow`、`--syn-del-bg`、`--syn-add-bg`）外，其余 103 个原有变量前后完全一致。
   - 用亮色与暗色分别导出装机 SOP 和主题样式展示稿共 4 份 A4 PDF，页数与 v1.1.1 相同（4 页 / 5 页），150 DPI 渲染逐像素对比差异像素数为 **0**。
   - 浏览器 CSSOM 解析叶子规则数：重构前 162 条，重构后 159 条，差值 -3 恰好等于人工确认删除的 3 条冗余规则，无格式化误删。
+
+## 2026-12-25 · v1.3.0 新增黑白打印专用主题 Nixie Swarm Print
+
+- 需求来源：主人需要黑白打印机专用版本，并明确不能是原主题简单去色（否则与彩色文件直接黑白打印无区别）。
+- 去色问题分析：赤陶橙（`#B85C3E`）与橄榄绿（`#5E7147`）灰度明度接近，彩色版一级橙色引用与二级橄榄绿引用转灰后层级趋同；浅彩底转灰成脏纹；表头浅灰底对比弱；Typora 导出复选框带 `disabled` 被 UA 画成浅灰框。
+- 设计方案（纯墨排印风，屏幕与打印统一白底灰阶，屏幕即打样）：
+  - 新文件 `nixie-swarm-print.css`（Typora 菜单显示 `Nixie Swarm Print`）；`color-scheme: light`，规避 Windows / Linux PDF 导出只支持亮色主题的官方限制。
+  - 墨度：正文/标题/代码/表头字对比度 `21:1`（`#000` on `#FFF`）；代码注释 `#595959`（对比度约 `7.0:1`）；脚注覆盖 `base.css` 的 `.footnotes { opacity: 0.8 }` 为 `1`，防止整块发灰。
+  - 线型层级：引用三级为 `3px solid #000` → `2px dashed #000` → `1px solid #595959`；Alert 五类用左边线线型与宽度区分（Note `3px solid`、Tip `4px double`、Important `5px solid`、Warning `3px dashed`、Caution `5px double`），中途曾尝试给 Important/Caution 加单边 `border-top`/`border-bottom`，截图检查呈半拉横框线视觉断裂，已改为纯左边线。
+  - 组件材质：表头黑底白字去斑马纹改细灰横线；行内代码白底细框；链接纯黑下划线（`.md-toc a` 覆写无下划线避免目录琐碎）；键帽白底黑框 2px 下沿；`mark` 反白；`hr` 加粗 2px。
+  - 自绘复选框：`appearance: none` + `1.3px` 黑框白底 + 内联 data URI SVG 黑色对勾（`checked` 时背景显示），`opacity: 1` 覆盖 disabled 样式，打印 `print-color-adjust: exact` 保留对勾。
+  - 代码高亮：keyword / built_in / title / built-in 加 `font-weight: 700`，注释保持常规字重 `#595959`。
+- 构建集成：新增 `src/palette-print.css`、`src/components-print.css`、`src/print-print.css`；`build.py` 组装顺序为共享 `components.css` → `components-print.css` → 共享 `print.css` → `print-print.css`（末层覆盖共享打印块中的彩色 `:root` 值、`h1::after` 背景与链接下划线色）。亮暗共享规则不变，仅文件头版本号随仓库升为 `1.3.0`（已用 diff 确认亮色 CSS 与 v1.2.0 仅版本号一行不同）。
+- 验证（沙箱 Chromium + Typora 官方 base.css，未运行 Typora 桌面客户端本体）：
+  - SOP 黑白版 A4（四边 18mm）导出 **4 页**，字号集合与彩色亮色版逐项相同（正文 `10pt`）；主题展示稿黑白与彩色均为 6 页，分页位置一致。
+  - 生成「彩色直接转灰」与「黑白设计版」同页对比图及局部放大图检查：表格、代码、引用、复选框清晰度差异显著。
+  - 仓库新增 `.gitignore` 沿用；二进制对比图（`compare-detail-p4.png`、`compare-full-p1.png` 合成说明见 README）、`mono-1.png` 截图与黑白预览 PDF 仅收录于本地 zip，不上传远端。
